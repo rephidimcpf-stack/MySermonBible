@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="te"><head><meta charset="utf-8">
-<meta name="build" content="2026-12-14-4">
+<meta name="build" content="2026-12-14-6">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="mobile-web-app-capable" content="yes">
@@ -732,7 +732,7 @@
 .onboard-ico{font-size:2.2em;margin:8px 0}
 .share-sheet{display:flex;flex-direction:column;gap:8px}
 .share-sheet button{width:100%;text-align:left;padding:12px 14px;border-radius:12px}
-.backup-banner{position:sticky;top:var(--hdr,48px);z-index:15;margin:0 0 10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#d2691e 12%,var(--sf));border:1px solid color-mix(in srgb,#d2691e 35%,var(--bd));display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.backup-banner{position:sticky;top:0;z-index:15;margin:0 0 10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#d2691e 12%,var(--sf));border:1px solid color-mix(in srgb,#d2691e 35%,var(--bd));display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .backup-banner p{margin:0;flex:1;font-size:.88em;line-height:1.35}
 .backup-banner .row{margin:0}
 .pres-timer-goal{font-size:.85em;opacity:.75;margin-left:6px}
@@ -780,7 +780,7 @@
 :root[data-theme=contrast-dark] .wordhub .wh-actions .pri{color:#000000}
 *,*:before,*:after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;
-  scroll-padding-top:calc(env(safe-area-inset-top,0px) + var(--hdr,52px) + 76px)}
+  scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
 body{margin:0;background:var(--bg);color:var(--tx);
   font:17px/1.7 var(--f),'Noto Serif Telugu','Noto Sans Telugu',system-ui,-apple-system,sans-serif;
   text-rendering:optimizeLegibility;
@@ -832,7 +832,7 @@ main{max-width:1100px;margin:0 auto;padding:10px;overflow:visible}
   margin:0 0 12px;padding:12px 14px;
   background:var(--sf);border:1px solid var(--bd);border-radius:14px;
   box-shadow:0 1px 3px color-mix(in srgb,var(--tx) 6%,transparent);
-  position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hdr,52px));
+  position:sticky;top:env(safe-area-inset-top,0px);
   z-index:16;
 }
 .bbnav.bar{/* neutralize generic .bar flex that fights the column layout */
@@ -1205,7 +1205,7 @@ body.pick-on #hitbar{bottom:78px}
   display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 10px;
   margin:8px 0 10px;padding:8px 10px;
   position:sticky;z-index:18;
-  top:calc(env(safe-area-inset-top,0px) + var(--hdr,52px) + var(--edbar,40px));
+  top:calc(env(safe-area-inset-top,0px) + var(--edbar,40px));
   background:color-mix(in srgb,var(--sf) 96%,transparent);
   -webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);
   border:1px solid var(--bd);border-radius:12px;
@@ -1233,7 +1233,7 @@ body.pick-on #hitbar{bottom:78px}
 .tb .sep{display:none}
 .tb .hl span{background:var(--c,#ffe27a);padding:0 4px;border-radius:3px;color:#1f2328}
 #ed .bar{
-  position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hdr,52px));
+  position:sticky;top:env(safe-area-inset-top,0px);
   z-index:19;display:flex;flex-wrap:wrap;gap:6px;align-items:center;
   background:color-mix(in srgb,var(--sf) 96%,transparent);
   -webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);
@@ -1242,7 +1242,7 @@ body.pick-on #hitbar{bottom:78px}
   border-bottom:1px solid color-mix(in srgb,var(--bd) 80%,transparent)}
 #ed .tb{border-radius:0 0 12px 12px;margin-top:0;border-top:none}
 #ed .bar + .tb{/* seamless under action bar */}
-#bl .blk{scroll-margin-top:calc(env(safe-area-inset-top,0px) + var(--hdr,52px) + var(--edbar,40px) + 72px)}
+#bl .blk{scroll-margin-top:calc(env(safe-area-inset-top,0px) + var(--edbar,40px) + 72px)}
 .tb button.on,.tb button[aria-pressed=true]{background:var(--ac2);color:var(--ac)}
 .blk{display:flex;gap:6px;align-items:flex-start;padding:2px 0;padding-left:calc(var(--lvl,0) * 24px)}
 .blk.hid{display:none}
@@ -1695,13 +1695,13 @@ button,select,input,.tab,.vpin,.row-i,.bmrow,.vn,.mk,.hlbar .sw{
   #ed .meta .srow select{flex:1}
   #ed .hint{font-size:.72em;margin:4px 0 6px;line-height:1.35}
   #ed .bar{
-    position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hdr,48px));z-index:19;
+    position:sticky;top:env(safe-area-inset-top,0px);z-index:19;
     padding:5px 6px;margin:0;border-radius:10px 10px 0 0;
     gap:4px}
   #ed .bar button{min-height:28px;padding:3px 8px;font-size:12px}
   #ed .bar .svst,#ed .bar #wc{font-size:.72em}
   .tb{
-    position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hdr,48px) + var(--edbar,32px));z-index:18;
+    position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--edbar,32px));z-index:18;
     display:flex;flex-wrap:wrap;align-items:center;
     gap:3px;padding:5px 6px;margin:0 0 8px;border-radius:0 0 10px 10px;
     max-height:none;overflow:visible}
@@ -1722,7 +1722,7 @@ button,select,input,.tab,.vpin,.row-i,.bmrow,.vn,.mk,.hlbar .sw{
   .meta{padding-bottom:0}
   #bl{min-height:40vh;padding:8px 4px 24px}
   #bl .bl-pad{margin-left:4px;padding:10px 8px;font-size:.82em}
-  #bl .blk{scroll-margin-top:calc(env(safe-area-inset-top,0px) + var(--hdr,48px) + var(--edbar,32px) + 56px)}
+  #bl .blk{scroll-margin-top:calc(env(safe-area-inset-top,0px) + var(--edbar,32px) + 56px)}
 }
 @media(min-width:601px){
   .tb .tbg[data-g=format] .tbb button{min-width:34px}
@@ -1846,11 +1846,11 @@ button,select,input,.tab,.vpin,.row-i,.bmrow,.vn,.mk,.hlbar .sw{
   .tools .tgl{font-size:13.5px}
 }
 /* ---------- sticky chapter bar on the Bible screen ---------- */
-#app>.bar{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hdr,52px));
+#app>.bar{position:sticky;top:env(safe-area-inset-top,0px);
   z-index:16;background:var(--bg);padding:7px 2px;margin:0 -2px 8px;
   border-bottom:1px solid var(--bd)}
 /* .bbnav has its own sticky card styles — do not override padding/background here */
-.verse{scroll-margin-top:calc(env(safe-area-inset-top,0px) + var(--hdr,52px) + 74px)}
+.verse{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 74px)}
 @media(max-width:600px){
   #app>.bar{gap:5px;padding:5px 2px}
   #app>.bar button,#app>.bar select,#app>.bar input{min-height:34px;min-width:34px;
@@ -3623,6 +3623,38 @@ main#app,#app{max-width:100%;box-sizing:border-box}
 #ed .meta .scl{
   height:36px;width:36px;border-radius:9px;border-color:transparent;
   box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--bd) 90%,transparent)}
+/* ---- category field: a button that opens a searchable list ---- */
+#ed .meta .ctbtn{
+  height:36px;padding:0 26px 0 11px;border-radius:9px;position:relative;
+  font-size:.88em;color:var(--tx);background:var(--bg);border:1px solid transparent;
+  display:flex;align-items:center;width:100%;min-width:0;text-align:left;cursor:pointer;
+  font-weight:500}
+#ed .meta .ctbtn .cttx{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* the same little triangle the neighbouring dropdowns draw */
+#ed .meta .ctbtn{
+  background-image:
+    linear-gradient(45deg,transparent 50%,var(--mu) 50%),
+    linear-gradient(135deg,var(--mu) 50%,transparent 50%);
+  background-position:calc(100% - 15px) calc(50% + 1px),calc(100% - 10px) calc(50% + 1px);
+  background-size:5px 5px,5px 5px;
+  background-repeat:no-repeat}
+#ed .meta .ctbtn .ctcv{display:none}
+#ed .meta .ctbtn.has{font-weight:600;color:var(--ac)}
+#ed .meta .ctbtn:hover{background-color:color-mix(in srgb,var(--bg) 45%,var(--ac2))}
+/* ---- the picker itself ---- */
+.cpq{width:100%;margin:0 0 8px;min-height:42px;font-size:16px}
+.cplist{max-height:min(52vh,360px);overflow:auto;margin:0 0 10px;
+  border:1px solid var(--bd);border-radius:12px}
+.cprow{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;padding:6px 12px;
+  background:transparent;border:0;border-bottom:1px solid var(--bd);border-radius:0;
+  text-align:left;font-size:.95em;color:var(--tx);cursor:pointer}
+.cprow:last-child{border-bottom:0}
+.cprow:hover,.cprow:focus-visible{background:var(--ac2)}
+.cprow.sel{background:color-mix(in srgb,var(--ac) 12%,transparent);color:var(--ac);font-weight:600}
+.cprow .cpt{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cprow .cpm{color:var(--ac);font-weight:700}
+.cprow.new{color:var(--ac);font-weight:600}
+.cprow.more{color:var(--mu);font-size:.88em}
 #ed #refh{padding:2px 4px 0;font-size:.74em}
 
 /* ---- action row: full-bleed, quiet, sticky ---- */
@@ -4400,6 +4432,8 @@ function sermonCats(){
   (S.cats||[]).forEach(add);
   (S.sermons||[]).forEach(x=>add(x&&x.category));
   (S.trash||[]).forEach(x=>add(x&&x.category));
+  /* A→Z, so the picker and every list read the same way */
+  out.sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:'base',numeric:true}));
   return out;
 }
 function categoryCounts(){
@@ -4499,10 +4533,84 @@ function openCategoryManager(){
       d.querySelector('.x').onclick=close;
     });
 }
+/* ---------- category: one tap, then type to filter ---------- */
+function setCategory(c){
+  if(!cur)return;
+  cur.category=String(c||'');
+  const b=$('#ct');
+  if(b){
+    b.dataset.v=cur.category;
+    b.classList.toggle('has',!!cur.category);
+    const t=b.querySelector('.cttx');if(t)t.textContent=cur.category||'Category…';
+  }
+  touch();
+}
+function addCategory(name){
+  const c=String(name||'').trim().replace(/\s+/g,' ').slice(0,24);
+  if(!c){toast('Give the category a name');return null}
+  const same=sermonCats().find(x=>x.toLowerCase()===c.toLowerCase());
+  if(same)return same;
+  if(!Array.isArray(S.cats))S.cats=[];
+  S.cats.push(c);save();
+  return c;
+}
+function categoryPicker(){
+  if(!cur)return;
+  const cats=sermonCats();                 /* already A to Z */
+  const cur0=cur.category||'';
+  modal('<b>Category</b>'+
+    '<input id="cpq" class="cpq" placeholder="Type to search…" autocomplete="off" '+
+      'autocapitalize="off" spellcheck="false" aria-label="Search categories">'+
+    '<div class="cplist" id="cplist" role="listbox" aria-label="Categories"></div>'+
+    '<div class="row"><button type="button" class="x">Close</button></div>',
+    (d,close)=>{
+      const q=d.querySelector('#cpq'),list=d.querySelector('#cplist');
+      const pick=v=>{setCategory(v);close()};
+      const paint=()=>{
+        const term=q.value.trim(),low=term.toLowerCase();
+        const hit=cats.filter(c=>c.toLowerCase().indexOf(low)>=0);
+        let h='<button type="button" class="cprow'+(!cur0?' sel':'')+'" data-v="">'+
+              '<span class="cpt">— No category —</span></button>';
+        h+=hit.map(c=>'<button type="button" class="cprow'+(c===cur0?' sel':'')+'" data-v="'+esc(c)+'">'+
+              '<span class="cpt">'+esc(c)+'</span>'+
+              (c===cur0?'<span class="cpm" aria-hidden="true">\u2713</span>':'')+'</button>').join('');
+        if(term&&!cats.some(c=>c.toLowerCase()===low))
+          h+='<button type="button" class="cprow new" data-new="'+esc(term)+'">'+
+             '<span class="cpt">+ Create \u201C'+esc(term)+'\u201D</span></button>';
+        h+='<button type="button" class="cprow more" data-more="1"><span class="cpt">Edit categories\u2026</span></button>';
+        list.innerHTML=h;
+        list.querySelectorAll('.cprow').forEach(b=>{
+          b.onclick=()=>{
+            if(b.dataset.more){close();openCategoryManager();return}
+            if(b.dataset.new!=null){const c=addCategory(b.dataset.new);if(c)pick(c);return}
+            pick(b.dataset.v||'');
+          };
+        });
+        list.scrollTop=0;
+      };
+      q.addEventListener('input',paint);
+      q.addEventListener('keydown',e=>{
+        if(e.key==='Escape'){e.preventDefault();close();return}
+        if(e.key==='Enter'){
+          e.preventDefault();
+          /* an exact name wins, then the first match, then "create" when nothing matches */
+          const low=q.value.trim().toLowerCase();
+          const catRows=[...list.querySelectorAll('.cprow')].filter(r=>r.dataset.v);
+          const exact=catRows.find(r=>r.dataset.v.toLowerCase()===low);
+          const target=exact||catRows[0]||[...list.querySelectorAll('.cprow')].find(r=>r.dataset.new!=null);
+          if(target)target.click();
+        }
+      });
+      d.querySelector('.x').onclick=close;
+      paint();
+      setTimeout(()=>{try{q.focus()}catch(e){}},40);
+    });
+}
 function catOptions(sel){
   const want=String(sel||'').trim().toLowerCase();
   const list=sermonCats();
-  if(want&&!list.some(c=>c.toLowerCase()===want))list.unshift(String(sel).trim());
+  if(want&&!list.some(c=>c.toLowerCase()===want))list.push(String(sel).trim());
+  list.sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:'base',numeric:true}));
   return list.map(c=>'<option value="'+esc(c)+'"'+(c.toLowerCase()===want?' selected':'')+'>'+esc(c)+'</option>').join('');
 }
 /* folders a promise can be filed under */
@@ -5857,21 +5965,21 @@ function chooseRestoreMode(){
     modal(
       '<div class="rst-head"><div class="rst-ico" aria-hidden="true">\u21A9</div>'+
       '<div><b class="rst-title">Restore backup</b>'+
-      '<p class="rst-sub">Choose how this backup should be applied to this device.</p></div></div>'+
+      '<p class="rst-sub">Merge keeps what is here. Replace starts from the backup.</p></div></div>'+
       '<div class="rst-cards">'+
         '<button type="button" class="rst-card mg" data-m="merge">'+
           '<span class="rst-card-t">Merge</span>'+
-          '<span class="rst-card-d">Keep everything already here. Add only items that are new in the backup.</span>'+
+          '<span class="rst-card-d">Keep everything here, add what is new.</span>'+
         '</button>'+
         '<button type="button" class="rst-card rp" data-m="replace">'+
           '<span class="rst-card-t">Replace</span>'+
-          '<span class="rst-card-d">Erase current data on this device and use the backup exactly as saved.</span>'+
-          '<span class="rst-warn">This cannot be undone</span>'+
+          '<span class="rst-card-d">Erase this device, use the backup exactly.</span>'+
+          '<span class="rst-warn">Cannot be undone</span>'+
         '</button>'+
       '</div>'+
       '<div class="rst-opt">'+
         '<label class="rck rst-upd"><input type="checkbox" id="rmergeupd">'+
-        '<span>When merging, also update items this device already has if the backup copy is different</span></label>'+
+        '<span>Also update items that changed in the backup</span></label>'+
       '</div>'+
       '<div class="row"><button type="button" class="x">Cancel</button></div>',
       (d,close)=>{
@@ -5909,7 +6017,7 @@ function countsLine(c){
 }
 /* After a restore: drop the filters that would hide what just came in, push the write out,
    read it back and report what this browser is really holding — not just what is on screen. */
-async function afterRestore(msg){
+async function afterRestore(msg,quiet){
   q='';fSer='';fBook='';listLimit=80;closedGroups.clear();
   SIDX=null;bs={b:(S.set.pos&&S.set.pos.b)||42,c:(S.set.pos&&S.set.pos.c)||3};
   cur=null;orig=null;hist=[];hp=-1;
@@ -5923,17 +6031,17 @@ async function afterRestore(msg){
   applySet();render();
   const here=stateCounts(S),line=countsLine(here);
   if(!wrote||!stored){
-    toast(msg+' — but this browser did not store it. Keep the app open and take a backup now.',
+    toast(msg+' — this browser could not save it. Take a backup now.',
       {label:'Back up',fn:()=>backupNow()});
     return;
   }
   const there=stateCounts(stored);
   const lost=Object.keys(here).filter(k=>there[k]!==here[k]);
   if(lost.length){
-    toast(msg+' — this browser kept only part of it ('+lost.join(', ')+'). Free up space, then restore again.',
+    toast(msg+' — storage is full, so only part was kept. Free up space and restore again.',
       {label:'Back up',fn:()=>backupNow()});
   }else{
-    toast(msg+' — '+line+' saved',{label:'OK'});
+    toast(quiet?msg:(msg+' — '+line+' saved'));
   }
 }
 $('#fi').onchange=async e=>{
@@ -5963,9 +6071,10 @@ $('#fi').onchange=async e=>{
   if(mode==='merge'||mode==='mergeupd'){
     flushSave();clearTimeout(saveTimer);saveTimer=null;
     const r=mergeBackup(j,mode==='mergeupd');
-    await afterRestore('Merged — '+r.added+' added'+
-      (r.updated?', '+r.updated+' updated':'')+
-      (r.kept?', '+r.kept+' left as they are here':''));
+    const bits=[];
+    if(r.added)bits.push(r.added+' added');
+    if(r.updated)bits.push(r.updated+' updated');
+    await afterRestore(bits.length?('Merged — '+bits.join(', ')):'Merge done — nothing new to add',1);
     return;
   }
   if(!await yes('Replace everything on this device with the backup? All sermons, notes, promises and settings currently here will be permanently overwritten.'))return;
@@ -7035,11 +7144,13 @@ function verseDialog(b,c,v){
     });
     d.querySelector('.ins').onclick=()=>{close();addVerseToSermon(b,c,v)};
     d.querySelector('.ok').onclick=()=>{
+      const beforeNote=S.notes[k]||'';
       normalizeRefChips(cmt);
       const n=cleanHTML(cmt.innerHTML).trim(),tx=d.querySelector('.ed2').value.trim();
       (n&&noteText(n))?S.notes[k]=n:delete S.notes[k];
       if(tx&&tx!==((BASE[book]||{})[c]||{})[v])S.edits[k]=tx;else delete S.edits[k];
-      save();close();renderBible();toast('Saved')};
+      save();close();renderBible();
+      if(!afterNoteChange('notes',k,beforeNote,'Commentary saved'))toast('Saved')};
   });
 }
 /* how many things sit in the Saved tab */
@@ -7225,6 +7336,28 @@ function showPop(anchor,opt){
   window.addEventListener('scroll',wpopScroll,true);
   window.addEventListener('resize',wpopClose);
 }
+/* ---------- undo for word notes and verse commentary ---------- */
+function noteStore(kind){
+  if(kind==='words')return S.words||(S.words={});
+  if(kind==='wg')return S.wg||(S.wg={});
+  return S.notes||(S.notes={});
+}
+function noteUndo(kind,key,oldVal){
+  return ()=>{
+    const store=noteStore(kind);
+    if(oldVal==null||oldVal==='')delete store[key];else store[key]=oldVal;
+    save();refreshBibleView();
+    try{if(view!=='bible')render()}catch(e){}
+    toast('Restored');
+  };
+}
+/* after a note changes: keep the old text for one tap of Undo */
+function afterNoteChange(kind,key,oldVal,msg){
+  const now=noteStore(kind)[key];
+  if(String(oldVal||'')===String(now||''))return false;
+  toast(msg,{label:'Undo',fn:noteUndo(kind,key,oldVal)});
+  return true;
+}
 function showWordNote(el,k){
   const note=S.words[k]||'';
   const gk=wkey(el.dataset.w);
@@ -7234,17 +7367,22 @@ function showWordNote(el,k){
     body:noteHTML(note),
     /* one tap to make this note follow the word through the whole Bible */
     onOpen:(gk&&!hasGlobal)?()=>{
+      const before=(S.wg||{})[gk];
       S.wg=S.wg||{};
       S.wg[gk]=note;
       save();wpopClose();refreshBibleView();
-      toast('“'+gk+'” now shows in every verse');
+      toast('“'+gk+'” now shows in every verse',{label:'Undo',fn:noteUndo('wg',gk,before)});
     }:null,
     openLabel:'Every verse',
     onEdit:async()=>{
       wpopClose();
       await wordNoteDialog(el.dataset.w,k,gk);
     },
-    onDelete:()=>{delete S.words[k];save();wpopClose();refreshBibleView();toast('Word note deleted')}
+    onDelete:()=>{
+      const before=S.words[k]||'';
+      delete S.words[k];save();wpopClose();refreshBibleView();
+      toast('Word note deleted',{label:'Undo',fn:noteUndo('words',k,before)});
+    }
   });
 }
 /* ---------- promises: mark a verse, file it under a category ---------- */
@@ -7326,9 +7464,10 @@ function showWordGlobal(el,gk){
       await wordNoteDialog(el.dataset.w||gk,el.dataset.k,gk);
     },
     onDelete:()=>{
+      const before=(S.wg||{})[gk]||'';
       S.wg=S.wg||{};delete S.wg[gk];
       save();wpopClose();refreshBibleView();
-      toast('Word note deleted everywhere');
+      toast('Word note deleted everywhere',{label:'Undo',fn:noteUndo('wg',gk,before)});
     }
   });
 }
@@ -7423,17 +7562,19 @@ function wordNoteDialog(el,k,gk){
         });
         d.querySelector('.x').onclick=()=>{close();res(null)};
         d.querySelector('.only').onclick=()=>{
+          const before=S.words[k]||'';
           const v2=val();
           if(v2)S.words[k]=v2;else delete S.words[k];
           save();close();res(true);refreshBibleView();
-          toast(v2?'Word note saved for this verse':'Word note removed');
+          afterNoteChange('words',k,before,v2?'Word note saved for this verse':'Word note removed');
         };
         d.querySelector('.all').onclick=()=>{
+          const before=(S.wg||{})[gk]||'';
           const v2=val();
           S.wg=S.wg||{};
           if(v2)S.wg[gk]=v2;else delete S.wg[gk];
           save();close();res(true);refreshBibleView();
-          toast(v2?('“'+gk+'” note now shows in every verse'):'Word note removed everywhere');
+          afterNoteChange('wg',gk,before,v2?('“'+gk+'” note now shows in every verse'):'Word note removed everywhere');
         };
         setTimeout(()=>{try{ed.focus()}catch(e){}},40);
       });
@@ -7467,12 +7608,18 @@ function showVerseNote(el,k){
     title:esc(TE[bi]||book)+' '+c+':'+v,
     body:'<div class="vc">'+noteHTML(note)+'</div>',
     onEdit:async()=>{
+      const before=S.notes[k]||'';
       const r=await ask('Commentary for '+TE[bi]+' '+c+':'+v,noteText(note),1);
       if(r===null)return;
       if(r.trim())S.notes[k]=esc(r.trim());else delete S.notes[k];
       save();wpopClose();refreshBibleView();
+      afterNoteChange('notes',k,before,r.trim()?'Commentary saved':'Commentary removed');
     },
-    onDelete:()=>{delete S.notes[k];save();wpopClose();refreshBibleView();toast('Commentary deleted')}
+    onDelete:()=>{
+      const before=S.notes[k]||'';
+      delete S.notes[k];save();wpopClose();refreshBibleView();
+      toast('Commentary deleted',{label:'Undo',fn:noteUndo('notes',k,before)});
+    }
   });
 }
 
@@ -9509,12 +9656,10 @@ function renderEd(){
           '<option value="__new">+ New series…</option>'+
         '</select>'+
         '<button id="scl" class="scl auto" title="Series colour"></button></div>'+
-      '<select id="ct" title="Category" aria-label="Category">'+
-        '<option value="">Category…</option>'+
-        catOptions(cur.category||'')+
-        '<option value="__new">+ New category…</option>'+
-        '<option value="__cats">Edit categories…</option>'+
-      '</select>'+
+      '<button type="button" id="ct" class="ctbtn'+(cur.category?' has':'')+'" data-v="'+esc(cur.category||'')+'"'+
+        ' title="Category — tap to search" aria-label="Category" aria-haspopup="dialog">'+
+        '<span class="cttx">'+esc(cur.category||'Category…')+'</span>'+
+        '<span class="ctcv" aria-hidden="true"></span></button>'+
       '<input id="dt" type="date" value="'+esc(cur.date||'')+'">'+
     '</div>'+
     '<div class="hint" id="refh"></div>'+
@@ -9646,28 +9791,7 @@ function renderEd(){
     touch();
   };
   const ctEl=$('#ct');
-  if(ctEl)ctEl.onchange=()=>{
-    const v=ctEl.value;
-    if(v==='__new'){
-      ctEl.value=cur.category||'';
-      ask('New category name','').then(name=>{
-        if(name===null)return;
-        const c=String(name).trim().replace(/\s+/g,' ').slice(0,24);
-        if(!c)return toast('Give the category a name');
-        if(!Array.isArray(S.cats))S.cats=[];
-        if(!S.cats.some(x=>String(x).toLowerCase()===c.toLowerCase()))S.cats.push(c);
-        cur.category=c;touch();renderEd();
-      });
-      return;
-    }
-    if(v==='__cats'){
-      ctEl.value=cur.category||'';
-      openCategoryManager();
-      return;
-    }
-    cur.category=v;
-    touch();
-  };
+  if(ctEl)ctEl.onclick=()=>categoryPicker();
   const sclEl=$('#scl');
   if(sclEl)sclEl.onclick=()=>{
     if(!seriesPrefix(cur.series||''))return toast('Choose or create a series first');
@@ -10363,7 +10487,8 @@ function readMeta(){
   if(!cur)return;
   const g=(sel,k)=>{const el=$(sel);if(el&&el.value!==undefined)cur[k]=el.value};
   g('#ttl','title');g('#rf','ref');g('#dt','date');
-  const ctM=$('#ct');if(ctM&&ctM.value!=='__new'&&ctM.value!=='__cats')cur.category=ctM.value;
+  const ctM=$('#ct');
+  if(ctM&&ctM.tagName==='SELECT'&&ctM.value!=='__new'&&ctM.value!=='__cats')cur.category=ctM.value;
   const bo=$('#bo');if(bo)cur.book=bo.value;
 }
 function commit(){
@@ -12747,7 +12872,7 @@ if(ok){
          A panel only retreats once it is actually pinned to the top — moving one
          that is still in the flow would leave a hole where it used to sit. --- */
   const root=document.documentElement;
-  let lastY=window.scrollY||0,edHidden=false,edOff=0;
+  let lastY=window.scrollY||0,edHidden=false,edOff=0,edAway=false;
   function setEditorChrome(hide){
     const bar=document.querySelector('#ed .bar');
     const tb=document.querySelector('#ed .tb');
@@ -12772,9 +12897,18 @@ if(ok){
       const pinned=nav.getBoundingClientRect().top<=2;
       nav.classList.toggle('retreat',away&&pinned);
     }
-    /* the writing tools stay pinned: the page scrolls under them, never away */
+    /* the writing tools step aside while you scroll the page down, and come back
+       on the first sign of scrolling up or of typing — unless the caret is in the
+       text, where they must stay put */
     const bar=document.querySelector('#ed .bar');
-    if(bar)setEditorChrome(false);
+    if(bar){
+      const pinned=bar.getBoundingClientRect().top<=2;
+      const ae=document.activeElement;
+      const writing=!!(ae&&ae.closest&&ae.closest('#bl'));
+      if(writing||up)edAway=false;
+      else if(down&&pinned)edAway=true;
+      setEditorChrome(edAway&&pinned&&!writing);
+    }
   }
   let ticking=false;
   window.addEventListener('scroll',()=>{
@@ -12792,6 +12926,7 @@ if(ok){
     if(e.target.closest&&e.target.closest('#ed')){
       const h=document.querySelector('header');
       if(h){h.classList.remove('hdr-hide');root.style.setProperty('--hdr',h.offsetHeight+'px')}
+      edAway=false;
       setEditorChrome(false);
       const nav=document.querySelector('.bbnav');
       if(nav)nav.classList.remove('retreat');
