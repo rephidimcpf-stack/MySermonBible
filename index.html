@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="te"><head><meta charset="utf-8">
-<meta name="build" content="2026-12-17-20">
+<meta name="build" content="2026-12-19-11">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="mobile-web-app-capable" content="yes">
@@ -964,7 +964,8 @@ main{max-width:1100px;margin:0 auto;padding:10px;overflow:visible}
 .hlrow .sw{width:30px;height:30px;border-radius:50%;transition:transform .12s}
 .hlrow .sw.sel{outline:2px solid var(--ac);outline-offset:3px}
 .hlrow .sw:hover{transform:scale(1.08)}
-.wpop .vc{white-space:pre-wrap}
+.wpop .vc{white-space:pre-wrap;line-height:1.42}
+.wpop .vc br{line-height:1.42}
 .vpin .vpico{
   flex:0 0 auto;width:28px;height:28px;border-radius:8px;
   display:flex;align-items:center;justify-content:center;
@@ -1027,11 +1028,13 @@ main{max-width:1100px;margin:0 auto;padding:10px;overflow:visible}
 .w.gwn:hover{background:color-mix(in srgb,var(--xr) 12%,transparent)}
 .w.gwn.has{border-bottom-color:var(--xr)}
 .wpop{position:fixed;z-index:95;display:flex;flex-direction:column;max-height:min(72vh,540px);background:var(--sf);border:1px solid var(--bd);border-radius:10px;
- box-shadow:0 8px 28px rgba(0,0,0,.22);padding:10px 12px;font-size:.9em;line-height:1.55;overflow:auto}
-.wph{color:var(--ac);font-weight:700;margin-bottom:4px;font-size:1.02em}
+ box-shadow:0 8px 28px rgba(0,0,0,.22);padding:8px 10px;font-size:.9em;line-height:1.42;overflow:auto}
+.wph{color:var(--ac);font-weight:700;margin-bottom:2px;font-size:1em;line-height:1.25}
 .wpb{word-break:break-word;overflow:auto;-webkit-overflow-scrolling:touch;flex:1 1 auto;min-height:0;overscroll-behavior:contain}
-.wpr{display:flex;gap:6px;justify-content:flex-end;margin-top:9px}
-.wpr button{padding:3px 9px;font-size:.88em}
+.wpb p,.wpb div,.wpb ul,.wpb ol,.wpb h1,.wpb h2,.wpb h3,.wpb h4,.wpb blockquote{margin:0}
+.wpb p+p,.wpb p+div,.wpb div+p{margin-top:.34em}
+.wpr{display:flex;gap:6px;justify-content:flex-end;margin-top:6px}
+.wpr button{padding:3px 9px;font-size:.86em}
 .wpr .go{background:var(--ac2);border-color:var(--ac);color:var(--ac);font-weight:600}
 .exsep{border-top:1px solid var(--bd);margin:14px 0}
 .exh{font-weight:600;margin:10px 0 2px}
@@ -1871,6 +1874,34 @@ button,select,input,.tab,.vpin,.row-i,.bmrow,.vn,.mk,.hlbar .sw{
   color:#c0392b;font-size:1rem;line-height:1;border-color:var(--bd);align-self:center}
 .xdel:hover{border-color:#c0392b;background:color-mix(in srgb,#c0392b 10%,transparent)}
 .xradd{text-align:center;border-style:dashed;color:var(--ac);font-weight:600;margin:2px 0 5px}
+.xrmore{text-align:center;border-style:dashed;color:var(--xr);font-weight:600;margin:2px 0 5px;
+ background:transparent;font-size:.82em}
+.xrmore:hover{background:color-mix(in srgb,var(--xr) 12%,var(--sf));border-color:var(--xr)}
+.mrefs{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.mref[data-mine]{border-color:color-mix(in srgb,var(--xr) 60%,var(--bd));background:color-mix(in srgb,var(--xr) 15%,var(--sf))}
+.spfs-refs{padding-top:8px;margin-top:8px;border-top:1px solid var(--bd)}
+.spfs-refs:empty{display:none}
+/* the note card a tap opens: same words, less air between them */
+.spfs .spfs-body{line-height:1.6;margin-top:10px}
+.spfs .spfs-body div,.spfs .spfs-body p{margin:0}
+.spfs .spfs-body p+p,.spfs .spfs-body div+div{margin-top:.34em}
+.spfs .spfs-body ul,.spfs .spfs-body ol{margin:.2em 0;padding-left:1.3em}
+.spfs .spfs-body li{margin:.1em 0}
+.spfs .spfs-top{padding-bottom:8px}
+.spfs .spfs-foot{padding-top:10px}
+@media(max-width:600px){
+  .spfs .spfs-body{line-height:1.52;font-size:1.08em;margin-top:8px}
+  .spfs .spfs-card{padding:12px 12px 10px}
+  .spfs .spfs-foot{gap:8px}
+  .spfs .spfs-foot button{min-height:44px;padding:6px 14px}
+  .spfs-refs{padding-top:6px;margin-top:6px}
+  .spfs-refs .mref{font-size:.8em;padding:4px 9px}
+}
+.mref{font-size:.74em;line-height:1.3;padding:2px 8px;border-radius:999px;font-weight:600;
+ border:1px solid color-mix(in srgb,var(--xr) 35%,var(--bd));
+ background:color-mix(in srgb,var(--xr) 8%,var(--sf));color:var(--xr)}
+.mref:hover{background:color-mix(in srgb,var(--xr) 18%,var(--sf))}
+.mrefm{font-size:.72em;color:var(--mu);align-self:center}
 .xrnone{margin:0 0 6px;font-size:.86em}
 /* ---------- colour palettes ---------- */
 .tb button.colb{font-weight:700;position:relative;padding-bottom:9px}
@@ -2219,6 +2250,16 @@ main{padding:16px 14px 40px}
 .sec .ntb{border-radius:11px 11px 0 0}
 .vtedit{border-radius:12px}
 .wpop,.cpal{border-radius:14px;box-shadow:var(--sh2)}
+/* a phone has no room for a padded card: the note fills the width and reads tight */
+@media(max-width:600px){
+  .wpop{padding:7px 9px;font-size:.94em;line-height:1.38;max-height:min(78vh,620px);border-radius:12px}
+  .wph{font-size:.97em;margin-bottom:2px}
+  .wpb{padding-bottom:1px}
+  .wpr{margin-top:5px;gap:5px}
+  .wpr button{padding:5px 11px;font-size:.84em}
+  .wpop .vc{line-height:1.38}
+  .wpop p+p,.wpop p+div,.wpop div+p{margin-top:.28em}
+}
 .toast{border-radius:14px;box-shadow:var(--sh2);font-size:14px;font-weight:500;padding:10px 18px}
 .srowp{border-radius:10px}
 .swgrid .sw,.scl{border-radius:10px}
@@ -5360,7 +5401,10 @@ function richCopy(e,root,stripUI){
   /* Every run of text is written with the colour it has on screen, because a
      highlight here is a class plus a CSS variable — nothing another app can read. */
   const box=document.createElement('div');
-  let lastBlock=null,any=false;
+  const baseCS=getComputedStyle(root);
+  const baseCol=baseCS.color,baseW=parseInt(baseCS.fontWeight,10)||400,baseI=baseCS.fontStyle;
+  let lastBlock=null,cur=null,any=false,blkW=baseW,blkI=baseI;
+  const plain=[];
   const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null);
   let tn;
   while((tn=tw.nextNode())){
@@ -5376,8 +5420,19 @@ function richCopy(e,root,stripUI){
       if(pe&&pe.closest&&pe.closest(SKIP))continue;
     }
     const blk=blockOf(tn);
-    if(lastBlock&&blk!==lastBlock)box.appendChild(document.createElement('br'));
-    lastBlock=blk;
+    /* one <div> per block: Word, Docs and Notes keep the line breaks that a lone
+       <br> loses, and the plain-text copy gets a real newline in the same place */
+    if(blk!==lastBlock){
+      lastBlock=blk;
+      cur=document.createElement('div');
+      box.appendChild(cur);
+      plain.push('');
+      /* the block's own weight is the baseline: scripture set in semibold must not
+         travel as bold just because the page draws it heavier than plain text */
+      const bcs=getComputedStyle(blk);
+      blkW=parseInt(bcs.fontWeight,10)||400;
+      blkI=bcs.fontStyle;
+    }
     const par=tn.parentElement||root;
     const cs=getComputedStyle(par);
     const span=document.createElement('span');
@@ -5394,16 +5449,21 @@ function richCopy(e,root,stripUI){
       }
     }
     if(bg&&bg!=='rgba(0, 0, 0, 0)'&&bg!=='transparent')span.style.backgroundColor=bg;
-    if(+cs.fontWeight>=600)span.style.fontWeight='bold';
-    if(cs.fontStyle==='italic')span.style.fontStyle='italic';
+    /* a colour the reader chose travels; the theme's own colour does not, or a note
+       copied in dark mode would arrive white on a white page */
+    if(cs.color&&cs.color!==baseCol)span.style.color=cs.color;
+    const fw=parseInt(cs.fontWeight,10)||400;
+    if(fw>=600&&fw>blkW)span.style.fontWeight='bold';
+    if(cs.fontStyle==='italic'&&blkI!=='italic')span.style.fontStyle='italic';
     const dl=cs.textDecorationLine||'';
     if(dl.indexOf('underline')>=0)span.style.textDecoration='underline';
     if(dl.indexOf('line-through')>=0)span.style.textDecoration='line-through';
-    box.appendChild(span);
+    cur.appendChild(span);
+    plain[plain.length-1]+=tn.nodeValue.slice(a,b);
     any=true;
   }
   if(!any)return false;
-  const html=box.innerHTML,text=s.toString();
+  const html=box.innerHTML,text=plain.join('\n');
   try{
     if(e.clipboardData){
       e.clipboardData.setData('text/html',html);
@@ -5448,6 +5508,121 @@ function htmlToLines(html){
   });
   if(buf.length)emit(buf);
   return out;
+}
+/* ---------- paste: keep what the clipboard holds ----------
+   Clipboard HTML from Word, Docs or a web page carries its look in <style> blocks
+   and class names, and this app throws both away. So the fragment is laid out in a
+   throwaway document first, its look is read off it, and every block is written as
+   a <div> — the same breaks, colours, bold and lists the reader copied. */
+function notePasteHTML(html,text){
+  const JUNK='script,style,meta,link,title,base,object,iframe,video,audio,img,svg,picture,source,noscript,form,input,button,select,textarea,canvas,template';
+  const BLOCKISH={ADDRESS:1,ARTICLE:1,ASIDE:1,CENTER:1,DD:1,DETAILS:1,DL:1,DT:1,FIELDSET:1,FIGCAPTION:1,FIGURE:1,FOOTER:1,HEADER:1,MAIN:1,NAV:1,SECTION:1,SUMMARY:1};
+  const HEAD={H1:1,H2:1,H3:1,H4:1,H5:1,H6:1};
+  const plainLines=()=>String(text==null?'':text).replace(/\r\n?/g,'\n').split('\n')
+    .map(l=>'<div>'+(l?esc(l):'<br>')+'</div>').join('');
+  /* the fragment is laid out in a shadow root: its own <style> rules and class names
+     then work, so the look can be read off it, and none of them can touch the app */
+  let body=null,host=null;
+  if(html){
+    try{
+      host=document.createElement('div');
+      host.setAttribute('aria-hidden','true');
+      host.style.cssText='position:fixed;left:-10000px;top:0;width:640px;height:1px;overflow:hidden;opacity:0;pointer-events:none';
+      document.body.appendChild(host);
+      let root=host;
+      if(host.attachShadow){root=host.attachShadow({mode:'open'})}
+      root.innerHTML='<div class="npz">'+String(html)+'</div>';
+      body=root.querySelector('.npz');
+    }catch(e){body=null}
+  }
+  if(!body){if(host)host.remove();return cleanHTML(plainLines())}
+  const baseCS=getComputedStyle(body);
+  const baseCol=baseCS.color,baseBg=baseCS.backgroundColor,
+        baseW=parseInt(baseCS.fontWeight,10)||400,baseI=baseCS.fontStyle;
+  /* the look as it stands on screen, not the app's own theme */
+  const look=el=>{
+    let cs=null;
+    try{cs=getComputedStyle(el)}catch(e){}
+    if(!cs)return '';
+    const out=[];
+    const col=cs.color||'';
+    if(col&&col!==baseCol)out.push('color:'+col);
+    const bg=cs.backgroundColor||'';
+    if(bg&&bg!=='transparent'&&bg!=='rgba(0, 0, 0, 0)'&&bg!==baseBg)out.push('background-color:'+bg);
+    const fw=parseInt(cs.fontWeight,10)||400;
+    if(fw>=600&&fw>baseW)out.push('font-weight:bold');
+    if(/italic|oblique/.test(cs.fontStyle||'')&&baseI!=='italic')out.push('font-style:italic');
+    const dl=cs.textDecorationLine||cs.textDecoration||'';
+    if(dl.indexOf('underline')>=0)out.push('text-decoration:underline');
+    else if(dl.indexOf('line-through')>=0)out.push('text-decoration:line-through');
+    return out.join(';');
+  };
+  Array.prototype.forEach.call(body.querySelectorAll('*'),el=>{
+    const st=look(el);
+    if(st)el.setAttribute('style',st);else el.removeAttribute('style');
+  });
+  body.querySelectorAll(JUNK).forEach(x=>x.remove());
+  /* a table becomes one line per row, so no word is lost */
+  body.querySelectorAll('table').forEach(t=>{
+    const wrap=document.createElement('div');
+    Array.prototype.forEach.call(t.rows||[],tr=>{
+      const cells=Array.prototype.map.call(tr.cells||[],td=>td.innerHTML).filter(x=>x&&x.trim());
+      if(!cells.length)return;
+      const line=document.createElement('div');
+      line.innerHTML=cells.join(' &nbsp;\u00b7&nbsp; ');
+      wrap.appendChild(line);
+    });
+    t.replaceWith(wrap);
+  });
+  /* preformatted text keeps its own line breaks */
+  body.querySelectorAll('pre').forEach(pre=>{
+    const wrap=document.createElement('div');
+    String(pre.textContent||'').replace(/\t/g,'  ').split('\n').forEach(l=>{
+      const d=document.createElement('div');
+      if(l)d.textContent=l;else d.innerHTML='<br>';
+      wrap.appendChild(d);
+    });
+    pre.replaceWith(wrap);
+  });
+  Array.prototype.forEach.call(body.querySelectorAll('*'),el=>{
+    const tag=el.tagName;
+    const st=el.getAttribute('style')||'';
+    if(HEAD[tag]){
+      /* a heading is a bold line, not a font size a note cannot show */
+      const d=document.createElement('div');
+      if(st)d.setAttribute('style',st.indexOf('font-weight')<0?st+';font-weight:bold':st);
+      d.innerHTML=el.innerHTML||'';
+      el.replaceWith(d);return;
+    }
+    if(BLOCKISH[tag]){
+      const d=document.createElement('div');
+      if(st)d.setAttribute('style',st);
+      while(el.firstChild)d.appendChild(el.firstChild);
+      el.replaceWith(d);return;
+    }
+    Array.prototype.slice.call(el.attributes).forEach(a=>{
+      if(!/^(style|href)$/i.test(a.name))el.removeAttribute(a.name);
+    });
+    if(tag==='A'&&!el.getAttribute('href'))el.remove();
+  });
+  /* the note field keeps whitespace, so a newline left inside the markup would show
+     as an extra blank line: runs of space collapse, and the blocks keep the breaks */
+  const tw=document.createTreeWalker(body,NodeFilter.SHOW_TEXT,null);
+  let t;
+  while((t=tw.nextNode()))t.nodeValue=String(t.nodeValue||'').replace(/[ \t\r\n]+/g,' ');
+  body.querySelectorAll('p').forEach(pel=>{
+    const d=document.createElement('div');
+    if(pel.getAttribute('style'))d.setAttribute('style',pel.getAttribute('style'));
+    if(!pel.textContent.trim()&&!pel.querySelector('br'))d.innerHTML='<br>';
+    while(pel.firstChild)d.appendChild(pel.firstChild);
+    pel.replaceWith(d);
+  });
+  body.querySelectorAll('div').forEach(dv=>{
+    if(!dv.textContent.trim()&&!dv.querySelector('br,div,ul,ol,table'))dv.innerHTML='<br>';
+  });
+  const out=cleanHTML(body.innerHTML);
+  if(host)host.remove();
+  return out.trim()?out:'';
 }
 const noteHTML=s=>{const d=document.createElement('div');d.innerHTML=cleanHTML(s);linkDom(d);return d.innerHTML};
 const noteText=s=>{const d=document.createElement('div');d.innerHTML=cleanHTML(s);return (d.textContent||'').trim()};
@@ -7162,14 +7337,12 @@ function verseDialog(b,c,v){
         return;
       }
       e.preventDefault();
-      if(html){
-        /* strip pictures, keep the words */
-        const box=document.createElement('div');box.innerHTML=html;
-        box.querySelectorAll('img,svg,object,iframe,video,audio').forEach(x=>x.remove());
-        document.execCommand('insertHTML',false,cleanHTML(box.innerHTML));
-      }else{
-        document.execCommand('insertText',false,text);
-      }
+      /* paste as it was copied: same breaks, colours, bold and lists */
+      const pics=!!(html&&/<(img|svg|picture|video|audio|iframe|object)\b/i.test(html));
+      const out=notePasteHTML(html,text);
+      if(out)document.execCommand('insertHTML',false,out);
+      else document.execCommand('insertText',false,text);
+      if(pics)toast('Pasted as it was — pictures stay out of a note');
     });
     normalizeRefChips(cmt);
     let savedRange=null;
@@ -7534,7 +7707,7 @@ function showPop(anchor,opt){
       '<button class="cx pri">Close</button></div>';
   document.body.append(pop);
   const maxW=opt.width||330;
-  const w=Math.min(maxW,Math.max(200,window.innerWidth-24));
+  const w=Math.min(maxW,Math.max(200,window.innerWidth-16));
   pop.style.width=w+'px';
   const r=anchor.getBoundingClientRect(),pr=pop.getBoundingClientRect();
   let left=Math.round(r.left+r.width/2-w/2);
@@ -8668,6 +8841,20 @@ async function shareImage(blob,k){
   }
   downloadImage(blob);
   toast('Sharing images is not available here — saved the image instead');
+}
+/* the related verses of a note, printed under it so the reader never has to go back */
+function noteRefs(k){
+  const p=String(k).split('|'),bi=EN.indexOf(p[0]);
+  if(bi<0)return '';
+  let list=[];
+  try{list=xrefsOf(bi,+p[1],+p[2])}catch(e){return ''}
+  if(!list.length)return '';
+  list=list.filter(x=>x.mine).concat(list.filter(x=>!x.mine));
+  return '<div class="mrefs">'+list.slice(0,8).map(x=>
+    '<button type="button" class="mref" data-b="'+x.b+'" data-c="'+x.c+'" data-v="'+x.v+'"'+
+      ' data-e="'+(x.e||x.v)+'"'+(x.mine?' data-mine="1"':'')+'>'+
+      esc(xrefLabel(x))+'</button>').join('')+
+    (list.length>8?'<span class="mrefm">+'+(list.length-8)+' more</span>':'')+'</div>';
 }
 function renderBM(){
   const keys=Object.keys(S.bm).filter(k=>S.bm[k]);
@@ -11680,15 +11867,19 @@ function wireXrefSection(d,close){
   const sec=d.querySelector('.xrsec');
   if(!sec)return;
   const b=+sec.dataset.b,c=+sec.dataset.c,v=+sec.dataset.v;
-  const repaint=editing=>{
+  const repaint=(editing,all)=>{
     const t=document.createElement('div');
-    t.innerHTML=xrefRows(b,c,v,8,editing);
+    t.innerHTML=xrefRows(b,c,v,8,editing,all);
     sec.replaceWith(t.firstChild);
     if(view==='bible')renderBible();
     wireXrefSection(d,close);
   };
   const ed=sec.querySelector('.xre');
-  if(ed)ed.onclick=()=>repaint(ed.dataset.edit==='1');
+  if(ed)ed.onclick=()=>repaint(ed.dataset.edit==='1',sec.dataset.all==='1');
+  sec.querySelectorAll('.xrmore').forEach(mb=>mb.onclick=e=>{
+    e.preventDefault();e.stopPropagation();
+    repaint(sec.dataset.edit==='1',mb.dataset.all==='1');
+  });
   sec.querySelectorAll('.xdel').forEach(btn=>btn.onclick=async e=>{
     e.preventDefault();e.stopPropagation();
     const k=btn.dataset.k;
@@ -11698,7 +11889,7 @@ function wireXrefSection(d,close){
     repaint(true);
     toast('Reference removed');
   });
-  const add=sec.querySelector('.xradd');
+  const add=sec.querySelector('.xradd:not(.xrmore)');
   if(add)add.onclick=async()=>{
     const ok=await xrefAdd(b,c,v);
     if(ok){repaint(true);toast('Reference added')}
@@ -11967,9 +12158,14 @@ function xrefChips(b,c,v,limit){
         esc(xrefSnippet(x))+'">'+esc(xrefLabel(x))+'</button>').join('')+
     (more>0?'<button class="xrm" data-b="'+b+'" data-c="'+c+'" data-v="'+v+'" title="Show all related verses">+'+more+' more</button>':'')+'</div>';
 }
-function xrefRows(b,c,v,limit,editing){
+function xrefRows(b,c,v,limit,editing,all){
   const list=xrefsOf(b,c,v);
-  const rows=list.slice(0,limit||8).map(x=>{
+  /* A reference you added yourself goes to the top: the bundled set can fill every
+     slot on its own, and a ninth reference used to be cut off without a word. */
+  const ordered=list.filter(x=>x.mine).concat(list.filter(x=>!x.mine));
+  const cap=all?ordered.length:Math.max(limit||8,ordered.filter(x=>x.mine).length);
+  const shown=ordered.slice(0,cap),hidden=ordered.length-shown.length;
+  const rows=shown.map(x=>{
     const sn=xrefSnippet(x);
     return '<div class="xrrow">'+
       '<button class="xrow" data-b="'+x.b+'" data-c="'+x.c+'" data-v="'+x.v+'" data-e="'+x.e+'">'+
@@ -11980,10 +12176,13 @@ function xrefRows(b,c,v,limit,editing){
         'title="Remove this reference">✕</button>':'')+
     '</div>';
   }).join('');
-  return '<div class="xrsec" data-b="'+b+'" data-c="'+c+'" data-v="'+v+'">'+
-    '<div class="xrh"><span>Related verses</span>'+
+  return '<div class="xrsec" data-b="'+b+'" data-c="'+c+'" data-v="'+v+'"'+
+      ' data-edit="'+(editing?'1':'0')+'"'+(all?' data-all="1"':'')+'>'+
+    '<div class="xrh"><span>Related verses'+(ordered.length?' ('+ordered.length+')':'')+'</span>'+
       '<button class="xre" data-edit="'+(editing?'0':'1')+'">'+(editing?'Done':'Edit')+'</button></div>'+
     (rows||'<p class="muted xrnone">No related verses yet.</p>')+
+    (hidden>0?'<button type="button" class="xrow xrmore" data-all="1">Show all '+ordered.length+' references</button>':'')+
+    (all&&ordered.length>(limit||8)?'<button type="button" class="xrow xrmore" data-all="0">Show fewer</button>':'')+
     (editing?'<button class="xrow xradd">+ Add a reference</button>':'')+
     '<div class="xrsrc">Cross-references from OpenBible.info, used under CC BY.</div>'+
   '</div>';
@@ -17020,6 +17219,7 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
         '<div class="spfs-top"><b class="spfs-ref">' + esc(opt.title) + '</b>' +
           '<button type="button" class="spfs-x" aria-label="Close">\u2715</button></div>' +
         '<div class="spfs-body">' + spNoteHTML(opt.body) + '</div>' +
+        (opt.kind === 'verse' ? '<div class="spfs-refs">' + noteRefs(opt.key) + '</div>' : '') +
         '<div class="spfs-foot">' +
           '<button type="button" class="spfs-edit">Edit</button>' +
           '<button type="button" class="spfs-copy">Copy</button>' +
@@ -17029,6 +17229,12 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     if (opt.anchor) placeNote(el, opt.anchor);
     el.addEventListener('click', function (e) {
       if (e.target === el) closeFullNote();
+    });
+    el.querySelectorAll('.spfs-refs .mref').forEach(function (bn) {
+      bn.onclick = function (ev) {
+        ev.preventDefault(); ev.stopPropagation();
+        openRefPopup(+bn.dataset.b, +bn.dataset.c, +bn.dataset.v, +(bn.dataset.e || bn.dataset.v));
+      };
     });
     el.querySelector('.spfs-x').onclick = closeFullNote;
     el.querySelector('.spfs-close').onclick = closeFullNote;
