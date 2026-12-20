@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="te"><head><meta charset="utf-8">
-<meta name="build" content="2026-12-20-26">
+<meta name="build" content="2026-12-20-27">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1813,6 +1813,11 @@ body.tts-on .toast{bottom:calc(env(safe-area-inset-bottom,0px) + 104px)}
 .wcov #wcvt{flex:1 1 auto;min-width:0;line-height:1.45}
 .wcov button{flex:0 0 auto;min-height:34px;font-size:.85em;padding:4px 10px}
 .spidxwhen{flex:0 0 auto;font-size:.76em;color:var(--mu);white-space:nowrap}
+/* the Saved tab folds: tap a heading to close that card, tap again to open */
+#app .card.bmfold>.hd{cursor:pointer;user-select:none;display:flex;align-items:center;gap:8px}
+#app .card.bmfold>.hd::after{content:'\25BE';margin-left:auto;color:var(--mu);font-size:.9em;transition:transform .15s}
+#app .card.bmfold.closed>.hd::after{transform:rotate(-90deg)}
+#app .card.bmfold.closed>*:not(.hd){display:none}
 .wsrow{display:flex;gap:10px;align-items:baseline;justify-content:space-between;
   padding:8px 2px;border-bottom:1px solid var(--bd);cursor:pointer}
 .wsrow:last-child{border-bottom:0}
@@ -6242,7 +6247,7 @@ $('#fi').onchange=async e=>{
     if(view==='ser')renderSer();
     return toast('Sermon added to your library');
   }
-  if(!('sermons' in j)&&!('notes' in j)&&!('bible' in j))
+  if(!('sermons' in j)&&!('notes' in j)&&!('bible' in j)&&!('votd' in j))
     return toast('That is not a backup file');
   j=sanitizeState(Object.assign(DEF(),j));
   const mode=await chooseRestoreMode();
@@ -13149,6 +13154,32 @@ function enhanceBM(){
     '<button type="button" id="bmexport" title="Export notes as text">Export notes</button>';
   const first=appEl.querySelector('.card');
   if(first)appEl.insertBefore(bar,first);else appEl.prepend(bar);
+  /* every card here folds away, and remembers how you left it */
+  if(!S.set.bmFold)S.set.bmFold={};
+  const fold=S.set.bmFold;
+  $$('#app .card').forEach(card=>{
+    const h=card.querySelector('h2.hd');
+    if(!h||h.classList.contains('spidxh'))return;      /* My notes toggles itself */
+    if(card.classList.contains('votd'))return;         /* the verse card is short */
+    if(h.dataset.foldWired)return;                     /* never wire a heading twice */
+    h.dataset.foldWired='1';
+    card.classList.add('bmfold');
+    const key=String(h.textContent||'').replace(/\s*\(.*$/,'').trim();
+    if(fold[key])card.classList.add('closed');
+    h.setAttribute('role','button');
+    h.setAttribute('tabindex','0');
+    h.setAttribute('aria-expanded',fold[key]?'false':'true');
+    const toggle=()=>{
+      const closed=card.classList.toggle('closed');
+      fold[key]=closed?1:0;
+      h.setAttribute('aria-expanded',closed?'false':'true');
+      save();
+    };
+    h.addEventListener('click',toggle);
+    h.addEventListener('keydown',e=>{
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}
+    });
+  });
   const apply=()=>{
     const f=($('#bmfilter')||{}).value||'';
     const q=(($('#bmq')||{}).value||'').trim().toLowerCase();
@@ -13497,6 +13528,7 @@ function selectiveExport(){
     '<label class="rowline"><input type="checkbox" id="ex-prom" checked> Promises</label>'+
     '<label class="rowline"><input type="checkbox" id="ex-notes" checked> Notes &amp; word notes</label>'+
     '<label class="rowline"><input type="checkbox" id="ex-bm"> Saved verses &amp; highlights</label>'+
+    '<label class="rowline"><input type="checkbox" id="ex-votd" checked> Verse of the day</label>'+
     '<label class="rowline"><input type="checkbox" id="ex-set"> Settings</label>'+
     '<div class="row"><button class="x">Cancel</button><button class="pri ok">Export</button></div>',
     (d,close)=>{
@@ -13507,6 +13539,7 @@ function selectiveExport(){
         if(d.querySelector('#ex-prom').checked){out.prom=S.prom||{};out.pcats=S.pcats||[]}
         if(d.querySelector('#ex-notes').checked){out.notes=S.notes||{};out.words=S.words||{};out.wg=S.wg||{};out.noteMeta=S.noteMeta||{};out.wmeta=S.wmeta||{}}
         if(d.querySelector('#ex-bm').checked){out.bm=S.bm||{};out.vh=S.vh||{};out.bmMeta=S.bmMeta||{}}
+        if(d.querySelector('#ex-votd')&&d.querySelector('#ex-votd').checked)out.votd=S.votd||{};
         if(d.querySelector('#ex-set').checked)out.set=S.set||{};
         close();
         const ok=await saveFile('bible-partial-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(out),'application/json',1);
