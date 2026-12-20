@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="te"><head><meta charset="utf-8">
-<meta name="build" content="2026-12-20-9">
+<meta name="build" content="2026-12-20-10">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="mobile-web-app-capable" content="yes">
@@ -18049,6 +18049,7 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
   } catch (e) {}
   var SEEN_KEY  = 'pj:reqSeen';
   var QUEUE_KEY = 'pj:reqQueue';
+  var LAST_KEY  = 'pj:lastCheck';
   var ASK_KEY   = 'pj:notifAsked';
   var EVERY     = 5 * 60 * 1000;
 
@@ -18091,6 +18092,10 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
       } else plain();
     } catch (e) {}
   }
+
+  window.__pjTestNotify = function () {
+    sysNotify('\uD83D\uDE4F \u0C2A\u0C30\u0C40\u0C15\u0C4D\u0C37', 'Notifications are working on this phone');
+  };
 
   /* ---------- the in-app banner ---------- */
   var bar = null;
@@ -18281,11 +18286,16 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
   };
 
   /* ---------- ask the form for everything sent so far ---------- */
+  function note(state, count, detail) {
+    write(LAST_KEY, { at: Date.now(), state: state, count: count, detail: detail || '' });
+  }
+  window.__pjPoll = poll;
   function poll() {
     lastCheck = Date.now();
     var url = getUrl();
     if (!url) {
       warnOnce('\u26A0\uFE0F \u0C32\u0C3F\u0C02\u0C15\u0C4D \u0C38\u0C46\u0C1F\u0C4D \u0C1A\u0C47\u0C2F\u0C32\u0C47\u0C26\u0C41 \u2014 Prayer-mate \u2192 \u2699\uFE0F \u0C32\u0C3F\u0C02\u0C15\u0C4D');
+      note('nourl', -1, '');
       flush(); return;
     }
     if (navigator.onLine === false) { flush(); return; }
@@ -18297,6 +18307,7 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
       .then(function (d) {
         if (d && d.ok === false) throw new Error(d.error || 'not ok');
         var items = ((d && d.items) || []).filter(function (it) { return it && it.id; });
+        note('ok', items.length, '');
         var seen = read(SEEN_KEY, null);
         if (!seen) {
           /* first ever run — take what is already there quietly, no alert */
@@ -18319,7 +18330,8 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
         }
         flush();
       })
-      .catch(function () {
+      .catch(function (err) {
+        note('fail', -1, String(err && err.message || err).slice(0, 120));
         warnOnce('\u26A0\uFE0F \u0C2A\u0C4D\u0C30\u0C3E\u0C30\u0C4D\u0C25\u0C28\u0C3E \u0C35\u0C3F\u0C28\u0C4D\u0C28\u0C2A\u0C3E\u0C32 \u0C32\u0C3F\u0C02\u0C15\u0C4D \u0C2A\u0C28\u0C3F\u0C1A\u0C47\u0C2F\u0C32\u0C47\u0C26\u0C41 \u2014 \u0C24\u0C46\u0C30\u0C3F\u0C1A\u0C3F \u0C1A\u0C42\u0C21\u0C02\u0C21\u0C3F');
         flush();
       });
@@ -18612,6 +18624,15 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
         '<p style="font-size:.75rem;color:#5f5b86;margin-top:8px;line-height:1.5">PIN \u0C09\u0C02\u0C1F\u0C47 Prayer-mate \u0C24\u0C46\u0C30\u0C3F\u0C1A\u0C47\u0C1F\u0C41 \u0C05\u0C26\u0C3F \u0C05\u0C21\u0C41\u0C17\u0C41\u0C24\u0C41\u0C02\u0C26\u0C3F. \u0C1C\u0C30\u0C4D\u0C28\u0C32\u0C4D\u200C\u0C32\u0C4B PIN \u0C38\u0C46\u0C1F\u0C4D \u0C1A\u0C47\u0C38\u0C4D\u0C24\u0C47 \u0C05\u0C26\u0C47 PIN \u0C07\u0C15\u0C4D\u0C15\u0C21 \u0C15\u0C42\u0C21\u0C3E \u0C35\u0C30\u0C4D\u0C24\u0C3F\u0C38\u0C4D\u0C24\u0C41\u0C02\u0C26\u0C3F.</p>' +
       '</div>' +
 
+      '<div style="background:#f8f6ff;border-radius:12px;padding:12px;margin-bottom:12px">' +
+        '<div style="font-weight:700;font-size:.9rem;margin-bottom:8px">\uD83D\uDE4F \u0C15\u0C4A\u0C24\u0C4D\u0C24 \u0C35\u0C3F\u0C28\u0C4D\u0C28\u0C2A\u0C3E\u0C32 \u0C24\u0C46\u0C1A\u0C4D\u0C1A\u0C41\u0C21\u0C41</div>' +
+        '<p id="pjset-status" style="font-size:.78rem;color:#5f5b86;line-height:1.6;margin:0 0 9px"></p>' +
+        '<div style="display:flex;gap:8px">' +
+          '<button type="button" id="pjset-check" style="flex:1;padding:10px;border:0;border-radius:10px;background:#4a3f9f;color:#fff;font-weight:700">\u0C07\u0C2A\u0C4D\u0C2A\u0C41\u0C21\u0C47 \u0C1A\u0C42\u0C21\u0C41</button>' +
+          '<button type="button" id="pjset-test" style="flex:1;padding:10px;border:1.5px solid #4a3f9f;border-radius:10px;background:#fff;color:#4a3f9f;font-weight:700">\u0C28\u0C4B\u0C1F\u0C3F\u0C2B\u0C3F\u0C15\u0C47\u0C37\u0C28\u0C4D \u0C2A\u0C30\u0C40\u0C15\u0C4D\u0C37</button>' +
+        '</div>' +
+      '</div>' +
+
       '<div style="background:#f8f6ff;border-radius:12px;padding:12px">' +
         '<div style="font-weight:700;font-size:.9rem;margin-bottom:8px">\uD83D\uDCBE \u0C2C\u0C4D\u0C2F\u0C3E\u0C15\u0C2A\u0C4D</div>' +
         '<button type="button" id="pjset-backup" style="width:100%;padding:11px;border:0;border-radius:10px;background:#1e7a52;color:#fff;font-weight:700">Google Drive \u0C32\u0C4B \u0C07\u0C2A\u0C4D\u0C2A\u0C41\u0C21\u0C47 \u0C2C\u0C4D\u0C2F\u0C3E\u0C15\u0C2A\u0C4D \u0C1A\u0C47\u0C2F\u0C3F</button>' +
@@ -18649,6 +18670,38 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
       try { localStorage.removeItem(PIN_KEY); } catch (e) {}
       unlocked = true;
       toast('PIN \u0C24\u0C40\u0C38\u0C3F\u0C35\u0C47\u0C2F\u0C2C\u0C21\u0C3F\u0C02\u0C26\u0C3F');
+    };
+    /* what the last check actually did */
+    function paintStatus() {
+      var el2 = card.querySelector('#pjset-status');
+      if (!el2) return;
+      var last = read('pj:lastCheck', null);
+      var perm = (typeof Notification !== 'undefined') ? Notification.permission : 'unsupported';
+      var lines = [];
+      if (!last) lines.push('\u0C07\u0C02\u0C15\u0C3E \u0C1A\u0C46\u0C15\u0C4D \u0C1C\u0C30\u0C3F\u0C17\u0C3F\u0C28\u0C26\u0C3F \u0C32\u0C47\u0C26\u0C41');
+      else {
+        var when = new Date(last.at).toLocaleTimeString();
+        if (last.state === 'ok') lines.push('\u0C1A\u0C3F\u0C35\u0C30\u0C3F \u0C1A\u0C46\u0C15\u0C4D ' + when + ' \u2014 \u0C2B\u0C3E\u0C30\u0C4D\u0C2E\u0C4D \u0C28\u0C41\u0C02\u0C21\u0C3F ' + last.count + ' \u0C35\u0C3F\u0C28\u0C4D\u0C28\u0C2A\u0C3E\u0C32\u0C41');
+        else if (last.state === 'nourl') lines.push('\u0C32\u0C3F\u0C02\u0C15\u0C4D \u0C38\u0C46\u0C1F\u0C4D \u0C1A\u0C47\u0C2F\u0C32\u0C47\u0C26\u0C41');
+        else lines.push('\u0C32\u0C3F\u0C02\u0C15\u0C4D \u0C2A\u0C28\u0C3F\u0C1A\u0C47\u0C2F\u0C32\u0C47\u0C26\u0C41 (' + when + ')');
+      }
+      if (last && last.state === 'ok' && last.count === 0) {
+        lines.push('\u0C2B\u0C3E\u0C30\u0C4D\u0C2E\u0C4D \u0C16\u0C3E\u0C32\u0C40\u0C17\u0C3E \u0C09\u0C02\u0C26\u0C3F \u2014 \u0C38\u0C4D\u0C15\u0C4D\u0C30\u0C3F\u0C2A\u0C4D\u0C1F\u0C4D \u0C37\u0C40\u0C1F\u0C4D \u0C1A\u0C42\u0C21\u0C02\u0C21\u0C3F');
+      }
+      lines.push('\u0C28\u0C4B\u0C1F\u0C3F\u0C2B\u0C3F\u0C15\u0C47\u0C37\u0C28\u0C4D: ' + (perm === 'granted' ? '\u0C05\u0C28\u0C41\u0C2E\u0C24\u0C3F \u0C09\u0C02\u0C26\u0C3F' : (perm === 'denied' ? '\u0C28\u0C3F\u0C30\u0C3E\u0C15\u0C30\u0C3F\u0C02\u0C1A\u0C2C\u0C21\u0C3F\u0C28\u0C26\u0C3F' : '\u0C07\u0C02\u0C15\u0CBE \u0C05\u0C28\u0C41\u0C2E\u0C24\u0C3F \u0C05\u0C21\u0C17\u0C32\u0C47\u0C26\u0C41')));
+      el2.textContent = lines.join(' \u00B7 ');
+    }
+    paintStatus();
+    card.querySelector('#pjset-check').onclick = function () {
+      var el3 = card.querySelector('#pjset-status');
+      if (el3) el3.textContent = '\u0C1A\u0C46\u0C15\u0C4D \u0C1A\u0C47\u0C38\u0C4D\u0C24\u0C41\u0C28\u0C4D\u0C28\u0C3E\u0C2E\u0C41\u2026';
+      try { if (window.__pjPoll) window.__pjPoll(); } catch (e) {}
+      setTimeout(paintStatus, 2500);
+      setTimeout(paintStatus, 6000);
+    };
+    card.querySelector('#pjset-test').onclick = function () {
+      try { if (window.__pjTestNotify) window.__pjTestNotify(); } catch (e) {}
+      toast('\u0C28\u0C4B\u0C1F\u0C3F\u0C2B\u0C3F\u0C15\u0C47\u0C37\u0C28\u0C4D \u0C2A\u0C02\u0C2A\u0C2C\u0C21\u0C3F\u0C02\u0C26\u0C3F');
     };
     card.querySelector('#pjset-backup').onclick = function () { driveBackup(false); };
     card.querySelector('#pjset-enc').onclick = encDownload;
